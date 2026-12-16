@@ -1,0 +1,192 @@
+========================================================================
+AL001: T001 BUY 12,000 VOD  (LARGE_SIZE)
+------------------------------------------------------------------------
+PATH:  context (round 1)  ->  risk  ->  context (round 2)  ->  risk  ->  report
+   - context (round 1): 6 new facts
+   - risk: score 72 (HIGH), asked for more evidence
+   - context (round 2): 0 new facts
+   - risk: score 72 (HIGH), asked for more evidence (declined: round limit reached)
+   - report: summary written
+
+FACTS
+   F1 [alert] Trade TR0046 is a BUY of 12,000 VOD at 72.15 on 2026-09-14
+      at 10:12:00
+   F2 [alert] The flagged quantity of 12,000 is 12.0x the trader's
+      average trade size of 1,000
+   F3 [get_trader_baseline] Trader T001's average trade quantity is
+      1,000
+   F4 [get_trader_baseline] Trader T001 usually trades VOD and BARC
+   F5 [get_trader_activity] Earlier today before 10:12:00, trader T001
+      executed 6 trades in VOD: 4 buys totalling 4,248 units and 2 sells
+      totalling 1,580 units, with the first trade at 08:07:28
+   F6 [get_past_cases] Trader T001 has one previous surveillance case
+      (C-0103 from 2026-08-11) for a LARGE_SIZE rule breach on BARC: a
+      very large buy ahead of results with no client instruction on
+      file, which was escalated and resulted in a STOR filing
+   Unknown: Whether trader T001 executed any trades in VOD after 10:12:00 on 2026-09-14 (the available tool only retrieves activity before a given time, not after); Whether the 12,000 unit buy position was offset by subsequent sales or held for accumulation/positioning
+
+RISK: 72 / 100  (HIGH)
+   - Trade size is 12x the trader's established average, a substantial
+     and unusual deviation that triggered the LARGE_SIZE rule  [F2, F3]
+   - Trader T001 has a prior escalated surveillance case for a similar
+     LARGE_SIZE breach (BARC, 2026-08-11) with no client instruction on
+     file, suggesting a pattern of concern  [F6]
+   - The flagged trade occurs within an active trading day in VOD where
+     the trader has already executed 6 trades (4,248 units bought, 1,580
+     units sold) before 10:12:00, indicating active positioning in this
+     instrument  [F5]
+   - VOD is an instrument the trader normally trades, so the instrument
+     choice is not anomalous, but the size remains unexplained  [F4]
+
+REPORT FOR HUMAN REVIEW
+   **CASE SUMMARY: Alert AL001**
+
+   **Flagged Issue:**
+   Trader T001 executed a BUY of 12,000 VOD units at 72.15 on 2026-09-14
+   at 10:12:00, breaching the LARGE_SIZE rule (F1, F2).
+
+   **Key Facts:**
+   - Trade quantity is 12.0x the trader's established average of 1,000
+   units (F2, F3)
+   - Trader T001 normally trades VOD and BARC (F4)
+   - Earlier same day: 6 prior VOD trades (4,248 units bought, 1,580
+   units sold) before 10:12:00 (F5)
+   - Prior escalated case (2026-08-11) for similar LARGE_SIZE breach on
+   BARC with no client instruction on file, resulting in STOR filing
+   (F6)
+
+   **Risk Assessment:**
+   Score: 72 (HIGH). Main reasons: substantial 12x size deviation from
+   baseline; pattern of concern from prior similar breach; active
+   positioning in VOD on same day; instrument choice consistent with
+   trader's normal activity but size remains unexplained.
+
+   **Unknowns:**
+   - Post-10:12:00 trading activity in VOD (offset or held)
+   - Whether 12,000-unit position was subsequently liquidated or
+   accumulated
+
+   **Decision required: escalate or close.**
+
+OUTCOME: Sent to human review
+
+========================================================================
+AL005: T004 BUY 2,600 LLOY  (PRE_ANNOUNCEMENT)
+------------------------------------------------------------------------
+PATH:  context (round 1)  ->  risk  ->  close
+   - context (round 1): 7 new facts
+   - risk: score 25 (LOW)
+   - close: low risk, no report needed
+
+FACTS
+   F1 [alert] Trade TR0067 executed at 2026-09-14T10:50:00 by trader
+      T004: BUY 2,600 LLOY @ 51.3
+   F2 [alert] Alert rule PRE_ANNOUNCEMENT triggered: trade occurred 40
+      minutes before Lloyds announces acquisition of a fintech lender
+   F3 [get_trader_baseline] Trader T004's average trade quantity is
+      2,500 shares
+   F4 [get_trader_baseline] Trader T004 usually trades HSBA and LLOY
+   F5 [get_past_cases] Trader T004 was previously flagged on 2026-06-03
+      (case C-0101) for PRE_ANNOUNCEMENT rule on LLOY, closed as false
+      positive with note: 'Trader is the desk's regular LLOY market
+      maker and trades it most of the day'
+   F6 [get_past_cases] Trader T004 was previously flagged on 2026-07-21
+      (case C-0102) for LARGE_SIZE rule on HSBA, closed as false
+      positive with note: 'Documented client facilitation order'
+   F7 [get_trader_activity] Earlier on 2026-09-14 before 10:50:00,
+      trader T004 executed 10 trades in LLOY: 4 buys totalling 12,013
+      shares and 6 sells totalling 13,212 shares, with first trade at
+      2026-09-14T08:09:25
+   Unknown: Whether the announcement was public knowledge or restricted to insiders at the time of the trade; The source of trader T004's information about the acquisition announcement; Whether the trade was executed on behalf of a client; Market conditions and typical LLOY trading volume at 10:50:00 on this date
+
+RISK: 25 / 100  (LOW)
+   - Trader T004 is the desk's regular LLOY market maker who trades it
+     most of the day, as documented in a previous false positive case
+     (C-0101) closed on 2026-06-03  [F5]
+   - The trade size of 2,600 shares is consistent with trader T004's
+     average trade quantity of 2,500 shares  [F1, F3]
+   - LLOY is one of the instruments trader T004 usually trades, making
+     this trade consistent with normal behaviour  [F1, F4]
+   - On the same day before the flagged trade, trader T004 executed 10
+     trades in LLOY (4 buys and 6 sells) starting from 08:09:25,
+     demonstrating regular market-making activity in this instrument
+     throughout the morning  [F7]
+   - The trader's history shows two previous false positive alerts
+     (C-0101 and C-0102), both closed with legitimate explanations
+     (market making and client facilitation), suggesting a pattern of
+     routine trading activity being flagged  [F5, F6]
+
+OUTCOME: Closed automatically: risk score 25
+
+========================================================================
+AL010: T005 BUY 9,000 AZN  (LARGE_SIZE, PRE_ANNOUNCEMENT)
+------------------------------------------------------------------------
+PATH:  context (round 1)  ->  risk  ->  report
+   - context (round 1): 6 new facts
+   - risk: score 78 (HIGH)
+   - report: summary written
+
+FACTS
+   F1 [alert] Trade TR0110 executed at 2026-09-14T13:05:00 by trader
+      T005: BUY 9,000 AZN @ 10450.0
+   F2 [alert] Trade quantity of 9,000 is 6.0x the trader's average trade
+      size of 1,500
+   F3 [alert] Trade executed 55 minutes before AstraZeneca announcement
+      of positive phase 3 trial results
+   F4 [get_trader_baseline] Trader T005's usual instruments are RIO and
+      GLEN
+   F5 [get_past_cases] Trader T005 has no previous surveillance cases on
+      record
+   F6 [get_trader_activity] Trader T005 had no prior trades in AZN
+      earlier on 2026-09-14
+   Unknown: Whether trader T005 had any legitimate business reason or client mandate for this trade; Whether the trader had access to material non-public information about the announcement; The source of the trader's knowledge about the timing of the AstraZeneca announcement; Whether this trade was part of a coordinated activity with other traders; Market conditions and volatility in AZN around the time of the trade
+
+RISK: 78 / 100  (HIGH)
+   - Trade quantity is 6.0x the trader's established average trade size,
+     representing a significant and unusual deviation from normal
+     trading pattern  [F2]
+   - Trade executed in AZN, an instrument outside the trader's usual
+     trading universe (RIO and GLEN), suggesting this is not routine
+     activity  [F4]
+   - Trade executed 55 minutes before a material announcement (positive
+     phase 3 trial results), creating a temporal proximity highly
+     suggestive of advance knowledge  [F3]
+   - No prior trading activity in AZN by this trader on the same day
+     before the flagged trade, indicating this is not part of an
+     established intraday pattern  [F6]
+   - Clean surveillance history provides no mitigating context of false
+     positives or legitimate explanations for similar trading patterns
+     [F5]
+
+REPORT FOR HUMAN REVIEW
+   **CASE SUMMARY: Alert AL010**
+
+   **Flagged Activity:**
+   Trader T005 executed a BUY of 9,000 AZN shares at 10450.0 on
+   2026-09-14 at 13:05, 55 minutes before AstraZeneca announced positive
+   phase 3 trial results.
+
+   **Key Facts:**
+   - Trade quantity (9,000) is 6.0x trader's average size of 1,500 (F2)
+   - AZN is outside trader's usual instruments (RIO, GLEN) (F4)
+   - Trade executed 55 minutes pre-announcement (F3)
+   - No prior AZN trading by T005 that day (F6)
+   - Trader has clean surveillance history (F5)
+
+   **Risk Assessment:**
+   Score: 78 (HIGH). Primary concerns: significant deviation from
+   established trading pattern, unusual instrument selection, and
+   temporal proximity to material announcement suggesting possible
+   advance knowledge.
+
+   **Unknowns:**
+   - Legitimate business reason or client mandate
+   - Whether trader possessed material non-public information
+   - Source of announcement knowledge
+   - Coordinated activity with other traders
+   - Market conditions/volatility context
+
+   **Decision required: escalate or close.**
+
+OUTCOME: Sent to human review
+

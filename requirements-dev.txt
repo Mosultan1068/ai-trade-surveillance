@@ -1,0 +1,3 @@
+-r requirements.txt
+botocore[crt]
+bedrock-agentcore-starter-toolkit

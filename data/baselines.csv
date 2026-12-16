@@ -1,0 +1,6 @@
+trader_id,avg_quantity,usual_instruments
+T001,1000,VOD;BARC
+T002,5000,BP;SHEL
+T003,800,AZN;GSK
+T004,2500,HSBA;LLOY
+T005,1500,RIO;GLEN

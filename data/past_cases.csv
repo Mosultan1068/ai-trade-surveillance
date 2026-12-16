@@ -1,0 +1,5 @@
+case_id,trader_id,instrument,date,rule,outcome,analyst_note
+C-0101,T004,LLOY,2026-06-03,PRE_ANNOUNCEMENT,Closed - false positive,Trader is the desk's regular LLOY market maker and trades it most of the day.
+C-0102,T004,HSBA,2026-07-21,LARGE_SIZE,Closed - false positive,Documented client facilitation order.
+C-0103,T001,BARC,2026-08-11,LARGE_SIZE,Escalated - STOR filed,Very large buy ahead of results with no client instruction on file.
+C-0104,T003,AZN,2026-05-14,PRE_ANNOUNCEMENT,Closed - false positive,"Routine sector trading; sold ahead of positive news, the opposite of what insider dealing would suggest."

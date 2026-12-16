@@ -1,0 +1,5 @@
+boto3
+langgraph
+langgraph-checkpoint-sqlite
+bedrock-agentcore
+aws-opentelemetry-distro

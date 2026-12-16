@@ -1,0 +1,46 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadIncomingTradeFiles",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::mini-surveillance-feed-280655930331/incoming/*"
+    },
+    {
+      "Sid": "WriteReportsAndResults",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": [
+        "arn:aws:s3:::mini-surveillance-feed-280655930331/reports/*",
+        "arn:aws:s3:::mini-surveillance-feed-280655930331/processed/*"
+      ]
+    },
+    {
+      "Sid": "UseTheAlertQueue",
+      "Effect": "Allow",
+      "Action": [
+        "sqs:SendMessage",
+        "sqs:ReceiveMessage",
+        "sqs:DeleteMessage",
+        "sqs:GetQueueAttributes"
+      ],
+      "Resource": "arn:aws:sqs:eu-north-1:280655930331:mini-surveillance-alerts"
+    },
+    {
+      "Sid": "CallTheAgents",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:InvokeAgentRuntime",
+        "bedrock-agentcore:StopRuntimeSession"
+      ],
+      "Resource": "arn:aws:bedrock-agentcore:eu-north-1:280655930331:runtime/mini_surveillance-09AbYdDBJ7*"
+    },
+    {
+      "Sid": "WriteSystemEventLog",
+      "Effect": "Allow",
+      "Action": "dynamodb:PutItem",
+      "Resource": "arn:aws:dynamodb:eu-north-1:280655930331:table/mini-surveillance-events"
+    }
+  ]
+}

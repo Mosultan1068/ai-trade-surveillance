@@ -1,0 +1,84 @@
+========================================================================
+AL001: T001 BUY 12,000 VOD  (LARGE_SIZE)
+------------------------------------------------------------------------
+   thinking: I'll gather the context needed to assess this alert. Let me pull information about trader T001's baseline behaviour, past cases, and their trading activity in VOD earlier today.
+   step 1: get_trader_baseline({"trader_id": "T001"})
+           -> {"trader_id": "T001", "average_quantity": 1000, "usual_instruments": ["VOD", "BARC"]}
+   step 2: get_past_cases({"trader_id": "T001"})
+           -> {"trader_id": "T001", "case_count": 1, "cases": [{"case_id": "C-0103", "trader_id": "T001", "instrument": "BARC", "date": "2026-08-11", "rule": "LARGE_SIZE", "o
+   step 3: get_trader_activity({"trader_id": "T001", "instrument": "VOD", "before_time": "2026-09-14T10:12:00"})
+           -> {"trader_id": "T001", "instrument": "VOD", "trades_earlier_today": 6, "buys": 4, "sells": 2, "buy_quantity": 4248, "sell_quantity": 1580, "first_trade_time": "2
+
+   CONTEXT SUMMARY
+   ## Context Summary for Alert AL001
+   
+   - **Trade size vs baseline**: 12,000 units is 12x the trader's average trade size of 1,000 units—a significant outlier.
+   
+   - **Usual instruments**: VOD is one of T001's two regular trading instruments (VOD and BARC), so the instrument choice is normal.
+   
+   - **Pattern of regular trading**: T001 has already traded VOD 6 times earlier today (4 buys totalling 4,248 units, 2 sells totalling 1,580 units), starting at 08:07:28. The flagged 12,000-unit buy at 10:12:00 is substantially larger than any earlier trade in VOD today.
+   
+   - **Past escalation**: One prior LARGE_SIZE alert on 2026-08-11 in BARC was escalated and resulted in a STOR filing. The analyst noted a very large buy ahead of results with no client instruction on file.
+   
+   - **Key difference from past case**: The current alert does not indicate whether there is a client instruction on file or whether it coincides with an earnings announcement.
+   
+   - **Trading context**: The trader has been active in VOD throughout the morning with mixed buy/sell activity, suggesting ongoing portfolio management rather than a one-off anomaly.
+
+   (3 tool calls)
+
+========================================================================
+AL005: T004 BUY 2,600 LLOY  (PRE_ANNOUNCEMENT)
+------------------------------------------------------------------------
+   thinking: I'll gather the context needed to assess this alert. Let me pull information about trader T004's baseline behaviour, past cases, and their trading activity in LLOY earlier today.
+   step 1: get_trader_baseline({"trader_id": "T004"})
+           -> {"trader_id": "T004", "average_quantity": 2500, "usual_instruments": ["HSBA", "LLOY"]}
+   step 2: get_past_cases({"trader_id": "T004"})
+           -> {"trader_id": "T004", "case_count": 2, "cases": [{"case_id": "C-0101", "trader_id": "T004", "instrument": "LLOY", "date": "2026-06-03", "rule": "PRE_ANNOUNCEMEN
+   step 3: get_trader_activity({"trader_id": "T004", "instrument": "LLOY", "before_time": "2026-09-14T10:50:00"})
+           -> {"trader_id": "T004", "instrument": "LLOY", "trades_earlier_today": 10, "buys": 4, "sells": 6, "buy_quantity": 12013, "sell_quantity": 13212, "first_trade_time"
+
+   CONTEXT SUMMARY
+   ## Context Summary for Alert AL005
+   
+   - **Trade size vs baseline**: 2,600 LLOY is consistent with trader's average quantity of 2,500 shares
+   - **Usual instruments**: LLOY is one of T004's two regular trading instruments (alongside HSBA)
+   - **Pattern of regular trading**: T004 has already traded LLOY 10 times earlier today (4 buys, 6 sells) starting at 08:09:25, with total buy volume of 12,013 shares and sell volume of 13,212 shares
+   - **Desk role**: Trader is documented as the desk's regular LLOY market maker, trading it throughout the day
+   - **Past PRE_ANNOUNCEMENT alerts**: One prior case (C-0101, 2026-06-03) on same rule and instrument, closed as false positive with note confirming market-making role
+   - **Other past cases**: One additional case (C-0102, 2026-07-21) on different instrument, also closed as false positive (client facilitation)
+   - **Trade timing**: Flagged trade at 10:50:00 fits within established daily trading pattern; no unusual concentration before announcement window
+
+   (3 tool calls)
+
+========================================================================
+AL010: T005 BUY 9,000 AZN  (LARGE_SIZE, PRE_ANNOUNCEMENT)
+------------------------------------------------------------------------
+   thinking: I'll gather the context needed to assess this alert. Let me pull information on trader T005's baseline behaviour, past cases, and their trading activity in AZN earlier today.
+   step 1: get_trader_baseline({"trader_id": "T005"})
+           -> {"trader_id": "T005", "average_quantity": 1500, "usual_instruments": ["RIO", "GLEN"]}
+   step 2: get_past_cases({"trader_id": "T005"})
+           -> {"trader_id": "T005", "case_count": 0, "cases": []}
+   step 3: get_trader_activity({"trader_id": "T005", "instrument": "AZN", "before_time": "2026-09-14T13:05:00"})
+           -> {"trader_id": "T005", "instrument": "AZN", "trades_earlier_today": 0, "buys": 0, "sells": 0, "buy_quantity": 0, "sell_quantity": 0, "first_trade_time": null}
+
+   CONTEXT SUMMARY
+   ## Context Summary for Alert AL010
+   
+   - **Size anomaly confirmed**: Trade of 9,000 AZN is 6.0x the trader's average quantity of 1,500 units—a significant deviation.
+   
+   - **Unusual instrument**: Trader T005 normally trades RIO and GLEN; AZN is outside their typical instrument set.
+   
+   - **No prior AZN activity**: Zero trades in AZN earlier today before 13:05—this is the trader's first AZN trade of the day.
+   
+   - **Timing concern**: Trade executed 55 minutes before AstraZeneca's positive phase 3 trial announcement—material non-public information window is a key risk factor.
+   
+   - **Clean history**: No past surveillance cases on this trader; no prior pattern of flagged behaviour.
+   
+   - **No established pattern**: Absence of regular AZN trading activity means this cannot be characterized as routine trading for this trader.
+   
+   - **Combination of red flags**: Large size + unusual instrument + pre-announcement timing + no trading history in this stock creates a high-risk profile.
+   
+   **Recommendation for analyst**: This alert warrants investigation into the source and timing of the trader's decision to buy AZN, particularly given the material announcement window.
+
+   (3 tool calls)
+

@@ -1,0 +1,33 @@
+# --- Secrets and credentials: must NEVER reach GitHub ---
+key.txt
+*.key
+*.pem
+.env
+.env.*
+credentials*
+
+# --- Local data the programs create (rebuilt on demand) ---
+*.db
+*.db-journal
+
+# --- Build output and tool caches ---
+build/
+.bedrock_agentcore/
+.bedrock_agentcore.yaml
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# --- Downloads, zips and stray copies ---
+*.zip
+* (1).*
+* (2).*
+
+# --- Editor and operating-system clutter ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
