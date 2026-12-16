@@ -1,5 +1,7 @@
 # Rules flag it, AI investigates, humans decide
 
+[![tests](https://github.com/Mosultan1068/ai-trade-surveillance/actions/workflows/tests.yml/badge.svg)](https://github.com/Mosultan1068/ai-trade-surveillance/actions/workflows/tests.yml)
+
 An AI-assisted **trade surveillance** prototype on AWS. It looks for possible
 **market abuse** (insider dealing, market manipulation) in post-trade data:
 deterministic rules flag unusual trades, a team of AI agents investigates them,

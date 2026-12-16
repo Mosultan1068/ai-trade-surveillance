@@ -1,0 +1,25 @@
+# GitHub Actions: run the tests automatically on every push and pull request.
+# The result shows as a green tick (or red cross) next to each commit on GitHub.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest            # a fresh Linux machine, provided free by GitHub
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest
+        run: pip install pytest       # the rules need nothing else: no AWS, no AI
+
+      - name: Run the tests
+        run: pytest -v
