@@ -15,7 +15,6 @@ Facts from data/ that these tests rely on:
 
 from rules import SIZE_MULTIPLE, check_trade
 
-
 def make_trade(trader="T001", instrument="VOD", quantity=1000, time="2026-09-14T10:00:00"):
     """A normal-looking trade; each test changes only what it is testing."""
     return {"trade_id": "TEST1", "time": time, "trader_id": trader, "instrument": instrument,
@@ -71,3 +70,8 @@ def test_trading_a_different_stock_before_the_news_is_not_flagged():
 def test_a_large_trade_just_before_news_breaks_both_rules():
     trade = make_trade(trader="T003", instrument="AZN", quantity=8000, time="2026-09-14T13:30:00")
     assert sorted(rule_names(trade)) == ["LARGE_SIZE", "PRE_ANNOUNCEMENT"]
+
+def test_an_unknown_trader_is_not_flagged_for_size():
+    trade = make_trade(trader="T999", quantity=50000000)
+    assert sorted(rule_names(trade)) == []
+
