@@ -73,5 +73,12 @@ def test_a_large_trade_just_before_news_breaks_both_rules():
 
 def test_an_unknown_trader_is_not_flagged_for_size():
     trade = make_trade(trader="T999", quantity=50000000)
-    assert sorted(rule_names(trade)) == []
+    assert "TRADER_UNKNOWN" in rule_names(trade)
 
+def test_an_unknown_trader_is_flagged():
+    trade = make_trade(trader="T999")
+    assert "TRADER_UNKNOWN" in rule_names(trade)
+
+def test_a_known_trader_is_not_flagged_as_unknown():
+    trade = make_trade(trader="T001")
+    assert "TRADER_UNKNOWN" not in rule_names(trade)

@@ -81,3 +81,13 @@ RULES = [check_large_size, check_pre_announcement]
 def check_trade(trade):
     """Run every rule on one trade. Returns a list of the rules it broke (may be empty)."""
     return [hit for rule in RULES if (hit := rule(trade))]
+
+def trader_unknown(trade):
+    if trade["trader_id"] not in BASELINES:
+        return {
+            "rule": "TRADER_UNKNOWN",
+            "detail": f"Trader {trade['trader_id']} is unknown",
+        }
+    return None
+
+RULES.append(trader_unknown)
